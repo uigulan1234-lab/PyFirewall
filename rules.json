@@ -1,0 +1,16 @@
+{
+  "default_action": "allow",
+  "log_allowed": true,
+  "rules": [
+    {"name": "Разрешить HTTP к neverssl", "priority": 5, "action": "allow",
+     "direction": "out", "protocol": "tcp", "dst_ip": "34.223.124.45", "dst_port": 80},
+    {"name": "Запрет ping 8.8.8.8", "priority": 10, "action": "deny",
+     "direction": "out", "protocol": "icmp", "dst_ip": "8.8.8.8"},
+    {"name": "Запрет HTTP", "priority": 20, "action": "deny",
+     "direction": "out", "protocol": "tcp", "dst_port": 80},
+    {"name": "Запрет Telnet и RDP извне", "priority": 30, "action": "deny",
+     "direction": "in", "protocol": "tcp", "dst_port": [23, 3389]},
+    {"name": "Запрет подсети (пример)", "priority": 40, "action": "deny",
+     "src_ip": "203.0.113.0/24"}
+  ]
+}
